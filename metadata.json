@@ -1,0 +1,8 @@
+{
+  "name": "diyetgo",
+  "description": "Next-generation, AI-powered nutrition and lifestyle optimization platform for effortless health tracking.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

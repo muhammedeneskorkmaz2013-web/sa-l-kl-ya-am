@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User health settings and biometric data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "age": { "type": "number" },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "height": { "type": "number" },
+        "weight": { "type": "number" },
+        "targetWeight": { "type": "number" },
+        "goalType": { "type": "string", "enum": ["lose", "maintain", "gain"] },
+        "activityLevel": { "type": "number" },
+        "dailyCalorieTarget": { "type": "number" },
+        "macrosTarget": {
+          "type": "object",
+          "properties": {
+            "protein": { "type": "number" },
+            "carbs": { "type": "number" },
+            "fats": { "type": "number" }
+          }
+        },
+        "onboarded": { "type": "boolean" },
+        "streak": { "type": "number" },
+        "xp": { "type": "number" },
+        "league": { "type": "string" },
+        "lastLogDate": { "type": "string" },
+        "language": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "reminders": {
+          "type": "object",
+          "properties": {
+            "breakfastTime": { "type": "string" },
+            "lunchTime": { "type": "string" },
+            "dinnerTime": { "type": "string" },
+            "workoutTime": { "type": "string" },
+            "waterIntervalMinutes": { "type": "number" },
+            "smartNudgesEnabled": { "type": "boolean" }
+          }
+        }
+      },
+      "required": ["uid", "onboarded"]
+    },
+    "DailyLog": {
+      "title": "Daily Log",
+      "description": "Daily food and activity intake",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "totalCalories": { "type": "number" },
+        "waterIntake": { "type": "number" }
+      },
+      "required": ["userId", "date"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "User feedback report",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "feedbackType": { "type": "string", "enum": ["bug", "feature"] },
+        "message": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "feedbackType", "message", "createdAt"]
+    },
+    "WeightEntry": {
+      "title": "Weight Entry",
+      "description": "Historical weight tracking entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "weight": { "type": "number" },
+        "date": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["userId", "weight", "date", "timestamp"]
+    },
+    "LeaderboardEntry": {
+      "title": "Leaderboard Entry",
+      "description": "Public leaderboard data",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "xp": { "type": "number" },
+        "league": { "type": "string" },
+        "streak": { "type": "number" }
+      },
+      "required": ["userId", "displayName", "xp", "league"]
+    },
+    "ExerciseLog": {
+      "title": "Exercise Log",
+      "description": "User exercise record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["userId", "type", "durationMinutes", "caloriesBurned", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Primary user configuration"
+    },
+    "/leaderboard/{userId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Public leaderboard entry"
+    },
+    "/logs/{userId}/daily/{date}": {
+      "schema": "DailyLog",
+      "description": "Time-series daily logs"
+    },
+    "/weightEntries/{userId}/entries/{timestamp}": {
+      "schema": "WeightEntry",
+      "description": "Historical weight tracking"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "User feedback reports"
+    },
+    "/exercises/{exerciseId}": {
+      "schema": "ExerciseLog",
+      "description": "User exercise records"
+    }
+  }
+}
